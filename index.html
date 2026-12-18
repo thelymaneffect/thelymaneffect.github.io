@@ -37,11 +37,25 @@
     },
     {
       "@type": "VideoGame",
-      "name": "Globe Quest: Geography Game",
+      "name": "Globe Conquest: Geography Game",
       "url": "https://thelymaneffect.github.io/globe-quest/",
       "image": "https://thelymaneffect.github.io/images/globe-quest.jpg",
       "description": "A free geography game for kids. Pick a country, spin the wheel, and learn capitals, flags, landmarks, hemispheres, U.S. regions, and national parks. Works offline.",
       "genre": ["Educational", "Geography"],
+      "gamePlatform": ["Web browser", "iPad", "iPhone", "Android", "Computer"],
+      "applicationCategory": "EducationalApplication",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "audience": { "@type": "PeopleAudience", "suggestedMinAge": 4 },
+      "publisher": { "@id": "https://thelymaneffect.github.io/#org" }
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Treasure Hunt: History and Math Game",
+      "url": "https://thelymaneffect.github.io/treasure-hunt/",
+      "image": "https://thelymaneffect.github.io/images/treasure-hunt.jpg",
+      "description": "A free I Spy style treasure hunt for kids. Use math to pay for trips around the world, find historical treasure and crystals, and learn what really happened. Works offline.",
+      "genre": ["Educational", "History", "Math", "Geography", "Geology"],
       "gamePlatform": ["Web browser", "iPad", "iPhone", "Android", "Computer"],
       "applicationCategory": "EducationalApplication",
       "isAccessibleForFree": true,
@@ -92,7 +106,7 @@
         </ul>
       </div>
       <div class="hero-art"><span class="tape" aria-hidden="true"></span>
-        <img src="images/globe-quest.jpg" alt="Globe Quest: a colorful world map game" width="1100" height="700">
+        <img src="images/globe-quest.jpg" alt="Globe Conquest: a colorful world map game" width="1100" height="700">
       </div>
     </div>
   </section>
@@ -101,10 +115,10 @@
   <section id="games" class="section">
     <div class="wrap">
       <h2><span class="mark">Our games</span></h2>
-      <p class="section-lead">Each game mixes more than one subject, so kids practice several skills at once.</p>
+      <p class="section-lead">Each game mixes more than one subject, so kids practice several skills at once. Tap a subject to see every game that teaches it.</p>
       <div class="finder">
         <div class="subjects" id="subjects" role="tablist" aria-label="Filter games by subject"></div>
-        <label class="search"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="gameSearch" type="search" placeholder="Search games by name or topic (try “flags” or “fractions”)" aria-label="Search games"></label>
+        <label class="search"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="gameSearch" type="search" placeholder="Search by subject or topic (try “geology” or “pirates”)" aria-label="Search games"></label>
       </div>
       <div class="games" id="gameList"></div>
     </div>

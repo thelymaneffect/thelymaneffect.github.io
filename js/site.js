@@ -23,10 +23,14 @@
 (function () {
   const list = document.getElementById('gameList'), bar = document.getElementById('subjects'), search = document.getElementById('gameSearch');
   if (!list) return;
-  let subject = 'All';
+  // a link like ?subject=math or ?search=rocks opens the page already filtered
+  const ask = new URLSearchParams(location.search), want = (ask.get('subject') || '').toLowerCase();
+  let subject = window.SUBJECTS.find((s) => s.toLowerCase() === want) || 'All';
+  search.value = ask.get('search') || '';
+  const teaches = (g) => [g.subject, ...g.alsoTeaches];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const subjects = ['All', ...window.SUBJECTS.slice().sort((a, b) => a.localeCompare(b))];
-  bar.innerHTML = subjects.map((s, i) => `<button role="tab" class="sub sub${i % 9}" data-s="${esc(s)}" aria-selected="${s === subject}">${esc(s)}</button>`).join('');
+  bar.innerHTML = subjects.map((s, i) => `<button role="tab" class="sub sub${i % 12}" data-s="${esc(s)}" aria-selected="${s === subject}">${esc(s)}</button>`).join('');
   bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; subject = b.dataset.s; render(); });
   search.addEventListener('input', render);
   const card = (g) => `<article class="game">
@@ -35,7 +39,7 @@
         <p class="game-subject">${esc(g.subject)}</p>
         <h3>${esc(g.name)} <span>${esc(g.subtitle)}</span></h3>
         <p>${esc(g.description)}</p>
-        <ul class="tags">${[g.subject, ...g.alsoTeaches].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <ul class="tags">${teaches(g).map((t) => `<li${t === subject ? ' class="on"' : ''}>${esc(t)}</li>`).join('')}</ul>
         <ul class="game-facts">${g.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
         <a class="btn btn-primary" href="${esc(g.url)}">Play ${esc(g.name)}</a>
       </div></article>`;
@@ -45,9 +49,9 @@
       <a class="btn btn-ghost" href="#request">Request a game</a></div></article>`;
   function render() {
     bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b.dataset.s === subject));
-    const q = search.value.trim().toLowerCase();
-    const hits = window.GAMES.filter((g) => (subject === 'All' || g.subject === subject) &&
-      (!q || [g.name, g.subtitle, g.subject, ...g.alsoTeaches, ...g.keywords, g.description].join(' ').toLowerCase().includes(q)));
+    const words = search.value.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !/^(and|the|for|of|a|game|games)$/.test(w)).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
+    const hits = window.GAMES.filter((g) => (subject === 'All' || teaches(g).includes(subject)) &&
+      ((text) => words.every((w) => text.includes(w)))([g.name, g.subtitle, ...teaches(g), ...g.keywords, g.description].join(' ').toLowerCase()));
     list.innerHTML = hits.map(card).join('') + coming(!hits.length);
   }
   render();

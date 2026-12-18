@@ -1,11 +1,11 @@
 // Every Lyman Learning game. To add a game, copy an entry and fill it in.
-//   subject:  the ONE primary subject it is filed under (must match a name in SUBJECTS)
-//   alsoTeaches: other subjects it touches (shown as tags, but not used for filtering)
+//   subject:  its main subject (must match a name in SUBJECTS)
+//   alsoTeaches: the other subjects it teaches (also from SUBJECTS). The game shows up under every one of these buttons too
 //   keywords: words families might search for
-window.SUBJECTS = ['Art', 'Geography', 'History', 'Language Arts', 'Life Skills', 'Math', 'Music', 'Science', 'Social Studies'];
+window.SUBJECTS = ['Art', 'Business', 'Geography', 'Geology', 'History', 'Language Arts', 'Life Skills', 'Math', 'Music', 'Science', 'Social Studies'];
 window.GAMES = [
   {
-    name: 'Globe Quest',
+    name: 'Globe Conquest',
     subtitle: 'Geography Game',
     subject: 'Geography',
     alsoTeaches: ['Social Studies', 'Math', 'Science', 'Language Arts'],
@@ -18,5 +18,19 @@ window.GAMES = [
       'deserts', 'rainforest', 'climate', 'animals', 'nature', 'state birds', 'state flowers', 'culture', 'traditions', 'food', 'languages',
       'greetings', 'hello', 'travel', 'atlas', 'fractions', 'percentages', 'social studies',
       'explore', 'types of maps', 'map projections', 'Mercator', 'Greenland', 'photos']
+  },
+  {
+    name: 'Treasure Hunt',
+    subtitle: 'History and Math Game',
+    subject: 'History',
+    alsoTeaches: ['Math', 'Geography', 'Geology', 'Science', 'Social Studies', 'Language Arts', 'Business', 'Life Skills'],
+    url: 'https://thelymaneffect.github.io/treasure-hunt/',
+    image: 'images/treasure-hunt.jpg',
+    description: 'Pick a place on the world map, use math to pay for the trip, then solve I Spy riddles in stuffed treasure chests and hidden-picture scenes, dig, pan for gold, and follow clues to find the treasure. Hunt for historical treasure from pirate ships to King Tut’s tomb, or for crystals in the places they really grow. After every hunt, real photos and the real story show what truly happened.',
+    facts: ['<b>Pick your math:</b> greater than and less than, adding and subtracting, multiplying, or running a business', '<b>Hints that teach:</b> carrying, regrouping, and double-digit multiplication, one step at a time', '<b>For every reader:</b> speakers read the riddles and history lessons, and hard names show how to say them', '<b>Offline:</b> install it and play in airplane mode'],
+    keywords: ['history', 'treasure', 'treasure hunt', 'I Spy', 'hidden objects', 'scavenger hunt', 'pirates', 'shipwrecks', 'gold rush', 'lost treasure', 'archaeology', 'Egypt', 'King Tut', 'Vikings', 'Inca', 'Aztec', 'ancient history',
+      'crystals', 'rocks', 'minerals', 'gems', 'geology', 'geodes', 'math', 'addition', 'subtraction', 'multiplication', 'greater than less than', 'comparing numbers', 'regrouping', 'carrying', 'borrowing',
+      'money', 'budget', 'business', 'entrepreneur', 'profit', 'profit margin', 'payroll', 'geography', 'map', 'compass', 'directions', 'read aloud', 'photos',
+      'world history', 'earth science', 'gemstones', 'reading', 'riddles', 'rhymes', 'vocabulary', 'pronunciation', 'economics', 'financial literacy', 'saving', 'problem solving', 'visual scanning', 'hidden pictures', 'explorers', 'archaeologist']
   }
 ];
